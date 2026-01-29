@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Tsuki-synth-MoonBit Synth</title>
+  <style>
+    body { font-family: system-ui; background: #1a1a2e; color: #e0e0e0; padding: 20px; }
+    .container { max-width: 700px; margin: 0 auto; }
+    h1 { text-align: center; color: #00d4ff; }
+    #startBtn { display: block; margin: 20px auto; padding: 15px 40px; font-size: 18px; background: #00d4ff; border: none; border-radius: 8px; cursor: pointer; }
+    #startBtn:disabled { opacity: 0.5; }
+    #status { text-align: center; padding: 10px; background: rgba(0,0,0,0.3); border-radius: 8px; margin: 20px 0; }
+    .panel { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    .panel h2 { margin-top: 0; color: #ff6b6b; font-size: 14px; }
+    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .control label { display: flex; justify-content: space-between; margin-bottom: 5px; }
+    .control input[type="range"] { width: 100%; }
+    .keyboard { display: flex; justify-content: center; gap: 4px; padding: 20px; background: #111; border-radius: 8px; }
+    .key { width: 40px; height: 100px; background: linear-gradient(180deg, #f0f0f0, #d0d0d0); border-radius: 0 0 5px 5px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px; font-size: 11px; color: #333; cursor: pointer; }
+    .key.black { width: 28px; height: 65px; background: linear-gradient(180deg, #333, #111); color: #aaa; margin: 0 -14px; z-index: 1; }
+    .key.active { background: #00d4ff; }
+    .key.black.active { background: #0099cc; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>MoonBit Moog Synth</h1>
+    <button id="startBtn">Start</button>
+    <div id="status">Click Start</div>
+    <div class="panel">
+      <h2>FILTER</h2>
+      <div class="controls">
+        <div class="control">
+          <label><span>Cutoff</span><span id="cutoffValue">0.50</span></label>
+          <input type="range" id="cutoff" min="0" max="1" step="0.01" value="0.5">
+        </div>
+        <div class="control">
+          <label><span>Resonance</span><span id="resonanceValue">2.00</span></label>
+          <input type="range" id="resonance" min="0" max="4" step="0.1" value="2">
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>ENVELOPE</h2>
+      <div class="controls">
+        <div class="control">
+          <label><span>Attack</span><span id="attackValue">0.01</span></label>
+          <input type="range" id="attack" min="0.001" max="2" step="0.01" value="0.01">
+        </div>
+        <div class="control">
+          <label><span>Decay</span><span id="decayValue">0.10</span></label>
+          <input type="range" id="decay" min="0.001" max="2" step="0.01" value="0.1">
+        </div>
+        <div class="control">
+          <label><span>Sustain</span><span id="sustainValue">0.70</span></label>
+          <input type="range" id="sustain" min="0" max="1" step="0.01" value="0.7">
+        </div>
+        <div class="control">
+          <label><span>Release</span><span id="releaseValue">0.30</span></label>
+          <input type="range" id="release" min="0.001" max="3" step="0.01" value="0.3">
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>KEYBOARD (A-K)</h2>
+      <div class="keyboard">
+        <div class="key" data-key="a">A</div>
+        <div class="key black" data-key="w">W</div>
+        <div class="key" data-key="s">S</div>
+        <div class="key black" data-key="e">E</div>
+        <div class="key" data-key="d">D</div>
+        <div class="key" data-key="f">F</div>
+        <div class="key black" data-key="t">T</div>
+        <div class="key" data-key="g">G</div>
+        <div class="key black" data-key="y">Y</div>
+        <div class="key" data-key="h">H</div>
+        <div class="key black" data-key="u">U</div>
+        <div class="key" data-key="j">J</div>
+        <div class="key" data-key="k">K</div>
+      </div>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

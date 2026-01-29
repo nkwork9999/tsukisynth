@@ -1,0 +1,15 @@
+.DS_Store
+target/
+.mooncakes/
+.moonagent/
+target/
+
+# OS files
+.DS_Store
+
+# Editor
+.vscode/
+*.swp
+
+# Node (if using npx serve etc)
+node_modules/

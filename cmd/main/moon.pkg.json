@@ -1,0 +1,21 @@
+{
+  "is-main": true,
+  "link": {
+    "wasm": {
+      "exports": [
+        "init_synth",
+        "render",
+        "get_sample",
+        "note_on",
+        "note_off",
+        "set_filter_cutoff",
+        "set_filter_resonance",
+        "set_attack",
+        "set_decay",
+        "set_sustain",
+        "set_release"
+      ],
+      "export-memory-name": "memory"
+    }
+  }
+}
